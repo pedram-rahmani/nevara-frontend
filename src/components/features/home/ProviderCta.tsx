@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export function ProviderCta() {
   return (
@@ -15,12 +15,14 @@ export function ProviderCta() {
             شعبه‌ها، پزشکان، خدمات، برنامه کاری و نوبت‌ها در یک پنل یکپارچه
           </p>
         </div>
-        <Link
+        <ButtonLink
           href="/register"
-          className="mt-8 inline-flex rounded-2xl bg-surface px-6 py-3.5 text-sm font-bold text-inverse transition-colors hover:bg-surface-muted lg:mt-0"
+          variant="inverse"
+          size="lg"
+          className="mt-8 lg:mt-0"
         >
           ثبت مرکز درمانی
-        </Link>
+        </ButtonLink>
       </div>
     </section>
   );

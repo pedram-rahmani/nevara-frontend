@@ -1,18 +1,20 @@
 "use client";
 
 import { useColorScheme } from "@/hooks/useColorScheme";
+import { Button } from "@/components/ui/Button";
 
 export function ThemeToggle() {
   const { isDark, toggleScheme } = useColorScheme();
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="secondary"
+      size="icon"
       onClick={toggleScheme}
       aria-label={isDark ? "فعال‌کردن حالت روشن" : "فعال‌کردن حالت تاریک"}
       aria-pressed={isDark}
       title={isDark ? "حالت روشن" : "حالت تاریک"}
-      className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-content transition-colors hover:bg-surface-muted"
+      className="border border-border"
     >
       {isDark ? (
         <svg
@@ -38,6 +40,6 @@ export function ThemeToggle() {
           <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />
         </svg>
       )}
-    </button>
+    </Button>
   );
 }

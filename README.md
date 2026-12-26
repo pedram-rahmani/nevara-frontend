@@ -40,6 +40,43 @@ npm run build
 - `useMediaQuery` برای واکنش به breakpointهای مرورگر
 - `useDebouncedValue` برای جستجو و فیلترهای تأخیری
 
+## Button components
+
+برای actionهای واقعی از `Button` و برای navigation از `ButtonLink` استفاده شود.
+
+```tsx
+<Button variant="primary">ثبت‌نام</Button>
+<Button variant="danger">حذف</Button>
+<Button variant="success">تایید</Button>
+<Button variant="pending">در انتظار</Button>
+<Button variant="outline">لغو</Button>
+<Button variant="ghost">بستن</Button>
+<ButtonLink href="/register" variant="primary">
+  ایجاد حساب
+</ButtonLink>
+```
+
+Variantهای آماده:
+
+```text
+primary
+secondary
+outline
+ghost
+inverse
+danger
+success
+warning
+info
+pending
+```
+
+برای stateهای loading از `isLoading` استفاده شود:
+
+```tsx
+<Button isLoading>در حال ارسال...</Button>
+```
+
 ## Design Tokens
 
 رنگ‌ها از کلاس‌های خام Tailwind استفاده نمی‌کنند. برای رنگ‌های جدید از tokenهای معنایی استفاده شود:

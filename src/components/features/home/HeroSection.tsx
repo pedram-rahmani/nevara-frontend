@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export function HeroSection() {
   return (
@@ -21,18 +21,22 @@ export function HeroSection() {
             خود را به‌سادگی رزرو کنید.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
+            <ButtonLink
               href="/search"
-              className="inline-flex items-center justify-center rounded-2xl bg-primary px-6 py-3.5 text-sm font-bold text-on-primary transition-transform hover:-translate-y-0.5 hover:bg-primary-hover"
+              variant="primary"
+              size="lg"
+              className="hover:-translate-y-0.5"
             >
               شروع جستجو
-            </Link>
-            <Link
+            </ButtonLink>
+            <ButtonLink
               href="/register"
-              className="inline-flex items-center justify-center rounded-2xl border border-on-inverse/20 px-6 py-3.5 text-sm font-bold text-on-inverse transition-colors hover:bg-on-inverse/10"
+              variant="outline"
+              size="lg"
+              className="border-on-inverse/20 text-on-inverse hover:bg-on-inverse/10"
             >
               ایجاد حساب کاربری
-            </Link>
+            </ButtonLink>
           </div>
         </div>
       </div>

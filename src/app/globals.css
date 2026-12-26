@@ -17,6 +17,10 @@
   --primary-hover: #7c3aed;
   --primary-soft: #ede9fe;
   --on-primary: #ffffff;
+  --on-success: #ffffff;
+  --on-danger: #ffffff;
+  --on-warning: #ffffff;
+  --on-info: #ffffff;
   --pending: #d97706;
   --on-pending: #ffffff;
   --success: #16a34a;
@@ -40,6 +44,10 @@
   --primary-hover: #8b5cf6;
   --primary-soft: #2e1065;
   --on-primary: #020617;
+  --on-success: #020617;
+  --on-danger: #020617;
+  --on-warning: #451a03;
+  --on-info: #020617;
   --pending: #fbbf24;
   --on-pending: #451a03;
   --success: #22c55e;
@@ -65,6 +73,10 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-on-primary: var(--on-primary);
+  --color-on-success: var(--on-success);
+  --color-on-danger: var(--on-danger);
+  --color-on-warning: var(--on-warning);
+  --color-on-info: var(--on-info);
   --color-pending: var(--pending);
   --color-on-pending: var(--on-pending);
   --color-success: var(--success);
