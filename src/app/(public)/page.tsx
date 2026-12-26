@@ -1,11 +1,15 @@
-import { PagePlaceholder } from "@/components/shared/PagePlaceholder";
+import { HeroSection } from "@/components/features/home/HeroSection";
+import { HowItWorks } from "@/components/features/home/HowItWorks";
+import { ProviderCta } from "@/components/features/home/ProviderCta";
+import { ServiceCategories } from "@/components/features/home/ServiceCategories";
 
 export default function Home() {
   return (
-    <PagePlaceholder
-      title="پلتفرم جامع خدمات سلامت"
-      description="جستجوی کلینیک‌ها، پزشکان، آزمایشگاه‌ها و داروخانه‌ها و رزرو خدمات سلامت"
-      badge="NEVARA"
-    />
+    <main>
+      <HeroSection />
+      <ServiceCategories />
+      <HowItWorks />
+      <ProviderCta />
+    </main>
   );
 }
