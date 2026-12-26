@@ -40,3 +40,26 @@ npm run build
 - `useMediaQuery` برای واکنش به breakpointهای مرورگر
 - `useDebouncedValue` برای جستجو و فیلترهای تأخیری
 
+## Design Tokens
+
+رنگ‌ها از کلاس‌های خام Tailwind استفاده نمی‌کنند. برای رنگ‌های جدید از tokenهای معنایی استفاده شود:
+
+```text
+bg-surface
+bg-surface-muted
+bg-surface-elevated
+text-content
+text-content-muted
+border-border
+bg-primary
+hover:bg-primary-hover
+text-on-primary
+bg-primary-soft
+text-success
+text-danger
+text-warning
+text-info
+```
+
+برای رنگ‌های برند، scale `brand-50` تا `brand-950` در دسترس است. حالت روشن و تاریک از متغیرهای CSS تغییر می‌کنند؛ در componentها نیازی به `dark:` نیست.
+

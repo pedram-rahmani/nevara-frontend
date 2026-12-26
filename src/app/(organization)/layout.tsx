@@ -5,5 +5,7 @@ export default function OrganizationLayout({
 }: {
   children: ReactNode;
 }) {
-  return <div className="min-h-screen bg-slate-100 text-slate-950">{children}</div>;
+  return (
+    <div className="min-h-screen bg-surface-muted text-content">{children}</div>
+  );
 }

@@ -12,7 +12,7 @@ export function ThemeToggle() {
       aria-label={isDark ? "فعال‌کردن حالت روشن" : "فعال‌کردن حالت تاریک"}
       aria-pressed={isDark}
       title={isDark ? "حالت روشن" : "حالت تاریک"}
-      className="flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+      className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-content transition-colors hover:bg-surface-muted"
     >
       {isDark ? (
         <svg

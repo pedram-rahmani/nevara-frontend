@@ -4,7 +4,7 @@ import { PublicHeader } from "@/components/layout/PublicHeader";
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-white">
+    <div className="min-h-screen bg-background text-content">
       <PublicHeader />
       {children}
       <PublicFooter />

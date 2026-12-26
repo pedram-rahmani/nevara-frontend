@@ -5,6 +5,7 @@ import { useCallback, useSyncExternalStore } from "react";
 export type ColorScheme = "light" | "dark";
 
 const STORAGE_KEY = "nevara-color-scheme";
+const SCHEME_CHANGE_EVENT = "nevara-color-scheme-change";
 
 function getSchemeSnapshot(): ColorScheme {
   const storedScheme = window.localStorage.getItem(STORAGE_KEY);
@@ -40,12 +41,19 @@ function subscribeToScheme(onStoreChange: () => void) {
     }
   };
 
+  const handleSchemeChange = () => {
+    applyScheme(getSchemeSnapshot());
+    onStoreChange();
+  };
+
   mediaQuery.addEventListener("change", handleSystemChange);
   window.addEventListener("storage", handleStorageChange);
+  window.addEventListener(SCHEME_CHANGE_EVENT, handleSchemeChange);
 
   return () => {
     mediaQuery.removeEventListener("change", handleSystemChange);
     window.removeEventListener("storage", handleStorageChange);
+    window.removeEventListener(SCHEME_CHANGE_EVENT, handleSchemeChange);
   };
 }
 
@@ -60,10 +68,7 @@ export function useColorScheme() {
     const nextScheme = getSchemeSnapshot() === "light" ? "dark" : "light";
     window.localStorage.setItem(STORAGE_KEY, nextScheme);
     applyScheme(nextScheme);
-    window.dispatchEvent(new StorageEvent("storage", {
-      key: STORAGE_KEY,
-      newValue: nextScheme,
-    }));
+    window.dispatchEvent(new Event(SCHEME_CHANGE_EVENT));
   }, []);
 
   return {

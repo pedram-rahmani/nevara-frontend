@@ -20,7 +20,7 @@ export function MobileNavigation() {
         aria-label="باز کردن منوی موبایل"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex size-10 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+        className="flex size-10 items-center justify-center rounded-xl text-content hover:bg-surface-muted"
       >
         <span aria-hidden="true" className="text-xl">
           {isOpen ? "×" : "☰"}
@@ -28,14 +28,14 @@ export function MobileNavigation() {
       </button>
 
       {isOpen && (
-        <nav className="absolute inset-x-0 top-full border-b border-slate-200 bg-white px-4 py-4 shadow-xl dark:border-slate-800 dark:bg-slate-950">
+        <nav className="absolute inset-x-0 top-full border-b border-border bg-surface px-4 py-4 shadow-xl">
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navigation.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-xl px-4 py-3 text-sm font-medium text-content hover:bg-surface-muted"
               >
                 {item.label}
               </Link>
