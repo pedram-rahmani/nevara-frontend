@@ -55,11 +55,13 @@ bg-primary
 hover:bg-primary-hover
 text-on-primary
 bg-primary-soft
+bg-pending
+text-on-pending
 text-success
 text-danger
 text-warning
 text-info
 ```
 
-برای رنگ‌های برند، scale `brand-50` تا `brand-950` در دسترس است. حالت روشن و تاریک از متغیرهای CSS تغییر می‌کنند؛ در componentها نیازی به `dark:` نیست.
+حالت روشن و تاریک از متغیرهای CSS تغییر می‌کنند؛ در componentها نیازی به `dark:` نیست.
 
