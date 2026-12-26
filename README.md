@@ -18,3 +18,18 @@ npm run lint
 npm run build
 ```
 
+## ساختار صفحات
+
+صفحات در `src/app` و با Route Groups جدا شده‌اند:
+
+```text
+(public)       صفحات عمومی و رزرو
+(auth)         ورود، ثبت‌نام و دعوت
+(patient)      پنل بیمار
+(organization) پنل سازمان و کارکنان
+(practitioner) پنل پزشک
+(platform)     پنل مدیر پلتفرم
+```
+
+هر صفحه فعلاً یک scaffold است و بعداً با UI، API و state واقعی تکمیل می‌شود.
+
