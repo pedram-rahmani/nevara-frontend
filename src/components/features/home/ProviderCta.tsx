@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function ProviderCta() {
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section className="bg-white px-4 py-16 dark:bg-slate-950 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl rounded-3xl bg-cyan-950 px-6 py-10 text-white sm:px-10 sm:py-14 lg:flex lg:items-center lg:justify-between">
         <div className="max-w-2xl">
           <p className="text-sm font-semibold text-cyan-300">

@@ -33,3 +33,10 @@ npm run build
 
 هر صفحه فعلاً یک scaffold است و بعداً با UI، API و state واقعی تکمیل می‌شود.
 
+## Hooks مشترک
+
+- `useColorScheme` برای مدیریت حالت روشن و تاریک
+- `useClickOutside` برای بستن popup و dropdown
+- `useMediaQuery` برای واکنش به breakpointهای مرورگر
+- `useDebouncedValue` برای جستجو و فیلترهای تأخیری
+
