@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/Button";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { Input } from "@/components/ui/FormControls";
 import { cn } from "@/lib/utils/cn";
 
 type SearchBoxVariant = "hero" | "compact";
@@ -41,7 +41,7 @@ export function SearchBox({
             : "rounded-xl p-2",
         )}
       >
-        <label className="flex min-w-0 flex-1 items-center gap-3 px-2">
+        <div className="flex min-w-0 flex-1 items-center gap-3 px-2">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -53,14 +53,15 @@ export function SearchBox({
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-4-4" />
           </svg>
-          <span className="sr-only">جستجوی خدمات سلامت</span>
-          <input
+          <Input
             name={name}
             type="search"
             placeholder={placeholder}
-            className="w-full bg-transparent py-2 text-sm text-content outline-none placeholder:text-content-muted"
+            aria-label="جستجوی خدمات سلامت"
+            containerClassName="min-w-0 flex-1"
+            className="h-auto border-0 bg-transparent px-0 py-2 shadow-none focus:ring-0"
           />
-        </label>
+        </div>
         <Button
           type="submit"
           size={isHero ? "lg" : "md"}

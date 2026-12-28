@@ -1,3 +1,4 @@
+import Link, { type LinkProps } from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils/cn";
 
@@ -94,5 +95,28 @@ export function Button({
       )}
       {children}
     </button>
+  );
+}
+
+export type ButtonLinkProps = LinkProps &
+  ComponentPropsWithoutRef<"a"> & {
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+  };
+
+export function ButtonLink({
+  variant = "primary",
+  size = "md",
+  className,
+  children,
+  ...props
+}: ButtonLinkProps) {
+  return (
+    <Link
+      className={buttonStyles({ variant, size, className })}
+      {...props}
+    >
+      {children}
+    </Link>
   );
 }

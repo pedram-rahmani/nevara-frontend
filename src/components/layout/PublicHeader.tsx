@@ -1,6 +1,6 @@
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ButtonLink } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const navigation = [

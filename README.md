@@ -42,7 +42,7 @@ npm run build
 
 ## Button components
 
-برای actionهای واقعی از `Button` و برای navigation از `ButtonLink` استفاده شود.
+برای actionهای واقعی از `Button` و برای navigation از `ButtonLink` استفاده شود. هر دو در `Button.tsx` هستند.
 
 ```tsx
 <Button variant="primary">ثبت‌نام</Button>
@@ -76,6 +76,34 @@ pending
 ```tsx
 <Button isLoading>در حال ارسال...</Button>
 ```
+
+## Form controls
+
+`Input`, `Select` و `Textarea` در `FormControls.tsx` قرار دارند و با React Hook Form سازگارند.
+
+```tsx
+<Input
+  label="شماره موبایل"
+  {...register("phone")}
+  error={errors.phone?.message}
+/>
+
+<Select
+  label="نوع خدمت"
+  options={[
+    { value: "clinic", label: "کلینیک" },
+    { value: "lab", label: "آزمایشگاه" },
+  ]}
+  {...register("service")}
+/>
+
+<Textarea
+  label="توضیحات"
+  {...register("description")}
+/>
+```
+
+برای validation، از Zod و React Hook Form استفاده شود. `error` فقط پیام خطا را دریافت می‌کند.
 
 ## Design Tokens
 

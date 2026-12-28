@@ -1,5 +1,5 @@
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ButtonLink } from "@/components/ui/Button";
 
 const footerGroups = [
   {
