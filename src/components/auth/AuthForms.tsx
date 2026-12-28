@@ -18,7 +18,7 @@ import {
   type StaffRegisterValues,
 } from "@/lib/validation/auth";
 
-type AccountType = "patient" | "staff";
+type AccountType = "patient" | "careTeam";
 
 interface AuthCardProps {
   eyebrow: string;
@@ -108,12 +108,12 @@ function AuthTabs({
       </Button>
       <Button
         type="button"
-        variant={value === "staff" ? "primary" : "ghost"}
+        variant={value === "careTeam" ? "primary" : "ghost"}
         size="sm"
-        onClick={() => onChange("staff")}
+        onClick={() => onChange("careTeam")}
         className="w-full"
       >
-        کارکنان و پزشکان
+        کادر درمان
       </Button>
     </div>
   );
@@ -176,11 +176,9 @@ function OtpStep({
 }
 
 function PatientPhoneForm({
-  submitLabel,
   onSubmit,
   onVerifyOtp,
 }: {
-  submitLabel: string;
   onSubmit?: (values: PatientPhoneValues) => void | Promise<void>;
   onVerifyOtp?: (values: { phone: string; otp: string }) => void | Promise<void>;
 }) {
@@ -233,7 +231,7 @@ function PatientPhoneForm({
         isLoading={isSubmitting}
         className="w-full"
       >
-        {submitLabel}
+        ادامه
       </Button>
     </form>
   );
@@ -340,6 +338,17 @@ function StaffRegisterForm({
         />
 
         <Input
+          label="کد نظام پزشکی"
+          placeholder="مثلاً ۱۲۳۴۵"
+          inputMode="numeric"
+          autoComplete="off"
+          required
+          hint="کد نظام پزشکی خود را وارد کنید."
+          error={errors.medicalCouncilCode?.message}
+          {...register("medicalCouncilCode")}
+        />
+
+        <Input
           label="رمز عبور"
           type="password"
           placeholder="حداقل ۸ کاراکتر"
@@ -399,7 +408,6 @@ export function LoginForm({
         <AuthTabs value={accountType} onChange={setAccountType} />
         {accountType === "patient" ? (
           <PatientPhoneForm
-            submitLabel="ارسال کد ورود"
             onSubmit={onPatientSubmit}
             onVerifyOtp={onVerifyOtp}
           />
@@ -436,7 +444,6 @@ export function RegisterForm({
         <AuthTabs value={accountType} onChange={setAccountType} />
         {accountType === "patient" ? (
           <PatientPhoneForm
-            submitLabel="ارسال کد ثبت‌نام"
             onSubmit={onPatientSubmit}
             onVerifyOtp={onVerifyOtp}
           />

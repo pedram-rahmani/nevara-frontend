@@ -52,11 +52,17 @@ export function FormField({
         </label>
       )}
       {children}
-      {hint && hintOpen && (
+      {hint && (
         <div
           id={`${fieldId}-hint-popover`}
           role="tooltip"
-          className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-border bg-inverse px-3 py-2 text-xs leading-6 text-on-inverse shadow-xl"
+          aria-hidden={!hintOpen}
+          className={cn(
+            "pointer-events-none absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-border bg-inverse px-3 py-2 text-xs leading-6 text-on-inverse shadow-xl transition-all duration-200",
+            hintOpen
+              ? "translate-y-0 opacity-100"
+              : "invisible -translate-y-1 opacity-0",
+          )}
         >
           {hint}
         </div>

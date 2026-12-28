@@ -4,6 +4,7 @@ export const AUTH_PATTERNS = {
   phone: /^09\d{9}$/,
   password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
   fullName: /^[\p{L}\p{M}\s\u200c]+$/u,
+  medicalCouncilCode: /^\d{5,8}$/,
 } as const;
 
 const normalizeDigits = (value: string) =>
@@ -40,7 +41,12 @@ export const otpSchema = z.object({
   otp: z
     .string()
     .trim()
-    .regex(/^\d{6}$/, "کد تایید باید دقیقاً ۶ رقم باشد"),
+    .transform(normalizeDigits)
+    .pipe(
+      z
+        .string()
+        .regex(/^\d{6}$/, "کد تایید باید دقیقاً ۶ رقم باشد"),
+    ),
 });
 
 export const staffLoginSchema = z.object({
@@ -60,6 +66,13 @@ export const staffRegisterSchema = z
         "نام و نام خانوادگی فقط می‌تواند حروف و فاصله داشته باشد",
       ),
     phone: phoneSchema,
+    medicalCouncilCode: z
+      .string()
+      .trim()
+      .regex(
+        AUTH_PATTERNS.medicalCouncilCode,
+        "کد نظام پزشکی باید ۵ تا ۸ رقم باشد",
+      ),
     password: passwordSchema,
     passwordConfirmation: z.string(),
   })
