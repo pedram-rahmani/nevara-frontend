@@ -1,11 +1,5 @@
-import { PagePlaceholder } from "@/components/shared/PagePlaceholder";
+import { LoginForm } from "@/components/auth/AuthForms";
 
 export default function LoginPage() {
-  return (
-    <PagePlaceholder
-      title="ورود"
-      description="ورود به حساب کاربری NEVARA"
-      badge="احراز هویت"
-    />
-  );
+  return <LoginForm />;
 }

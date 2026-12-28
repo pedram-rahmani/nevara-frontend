@@ -105,6 +105,20 @@ pending
 
 برای validation، از Zod و React Hook Form استفاده شود. `error` فقط پیام خطا را دریافت می‌کند.
 
+## Authentication forms
+
+صفحه‌های ورود و ثبت‌نام از `AuthForms.tsx` استفاده می‌کنند.
+
+Schemaهای validation در `src/lib/validation/auth.ts` قرار دارند و Regexهای مشترک در `AUTH_PATTERNS` تعریف شده‌اند.
+
+برای اتصال به API، `onSubmit` را به `LoginForm` یا `RegisterForm` بدهید:
+
+```tsx
+<LoginForm onSubmit={async (values) => {
+  await login(values);
+}} />
+```
+
 ## Design Tokens
 
 رنگ‌ها از کلاس‌های خام Tailwind استفاده نمی‌کنند. برای رنگ‌های جدید از tokenهای معنایی استفاده شود:

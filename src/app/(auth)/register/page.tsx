@@ -1,11 +1,5 @@
-import { PagePlaceholder } from "@/components/shared/PagePlaceholder";
+import { RegisterForm } from "@/components/auth/AuthForms";
 
 export default function RegisterPage() {
-  return (
-    <PagePlaceholder
-      title="ثبت‌نام"
-      description="ایجاد حساب کاربری برای مراجع"
-      badge="احراز هویت"
-    />
-  );
+  return <RegisterForm />;
 }
