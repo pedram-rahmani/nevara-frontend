@@ -20,6 +20,7 @@ export function BrandLogo({
         className,
       )}
     >
+      <span className="text-xl font-black tracking-tight">NEVARA</span>
       <Image
         src="/nevara-mark.png"
         alt=""
@@ -28,7 +29,6 @@ export function BrandLogo({
         priority={priority}
         className="h-9 w-auto object-contain"
       />
-      <span className="text-xl font-black tracking-tight">NEVARA</span>
     </span>
   );
 }
