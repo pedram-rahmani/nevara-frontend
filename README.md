@@ -111,11 +111,24 @@ pending
 
 Schemaهای validation در `src/lib/validation/auth.ts` قرار دارند و Regexهای مشترک در `AUTH_PATTERNS` تعریف شده‌اند.
 
-برای اتصال به API، `onSubmit` را به `LoginForm` یا `RegisterForm` بدهید:
+فرم‌های موجود:
+
+- مراجع: ورود و ثبت‌نام فقط با شماره موبایل و کد تایید
+- کارکنان و پزشکان: ورود و ثبت‌نام با شماره موبایل و رمز عبور
+
+Validation در حالت `onChange` اجرا می‌شود و پیام‌ها بدون نیاز به کلیک خارج از input نمایش داده می‌شوند.
+
+برای راهنمای هر input، prop `hint` را بدهید. راهنما هنگام focus به‌صورت dropdown نمایش داده می‌شود.
+
+برای اتصال به API، callbackهای مناسب را به `LoginForm` یا `RegisterForm` بدهید:
 
 ```tsx
-<LoginForm onSubmit={async (values) => {
+<LoginForm onPatientSubmit={async (values) => {
   await login(values);
+}} onStaffLoginSubmit={async (values) => {
+  await staffLogin(values);
+}} onVerifyOtp={async ({ phone, otp }) => {
+  await verifyOtp(phone, otp);
 }} />
 ```
 

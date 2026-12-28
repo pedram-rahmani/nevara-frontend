@@ -3,6 +3,7 @@
 import {
   forwardRef,
   useId,
+  useState,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
@@ -13,6 +14,7 @@ interface FormFieldProps {
   label?: string;
   error?: string;
   helperText?: string;
+  hint?: string;
   required?: boolean;
   containerClassName?: string;
   children: ReactNode;
@@ -23,6 +25,7 @@ export function FormField({
   label,
   error,
   helperText,
+  hint,
   required,
   containerClassName,
   children,
@@ -31,8 +34,14 @@ export function FormField({
   const fieldId = id ?? generatedId;
   const messageId = error ? `${fieldId}-error` : `${fieldId}-hint`;
 
+  const [hintOpen, setHintOpen] = useState(false);
+
   return (
-    <div className={cn("flex flex-col gap-2", containerClassName)}>
+    <div
+      className={cn("relative flex flex-col gap-2", containerClassName)}
+      onFocusCapture={() => hint && setHintOpen(true)}
+      onBlurCapture={() => hint && setHintOpen(false)}
+    >
       {label && (
         <label
           htmlFor={fieldId}
@@ -43,6 +52,15 @@ export function FormField({
         </label>
       )}
       {children}
+      {hint && hintOpen && (
+        <div
+          id={`${fieldId}-hint-popover`}
+          role="tooltip"
+          className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-border bg-inverse px-3 py-2 text-xs leading-6 text-on-inverse shadow-xl"
+        >
+          {hint}
+        </div>
+      )}
       {error ? (
         <p id={messageId} className="text-xs text-danger">
           {error}
@@ -60,6 +78,7 @@ interface SharedFieldProps {
   label?: string;
   error?: string;
   helperText?: string;
+  hint?: string;
   containerClassName?: string;
 }
 
@@ -76,6 +95,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       label,
       error,
       helperText,
+      hint,
       containerClassName,
       className,
       id,
@@ -89,7 +109,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const generatedId = useId();
     const inputId = id ?? name ?? generatedId;
     const messageId = error ? `${inputId}-error` : `${inputId}-hint`;
-    const describedBy = [ariaDescribedBy, error || helperText ? messageId : ""]
+    const describedBy = [
+      ariaDescribedBy,
+      error || helperText ? messageId : "",
+      hint ? `${inputId}-hint-popover` : "",
+    ]
       .filter(Boolean)
       .join(" ");
 
@@ -99,6 +123,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         label={label}
         error={error}
         helperText={helperText}
+        hint={hint}
         required={required}
         containerClassName={containerClassName}
       >
@@ -143,6 +168,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       label,
       error,
       helperText,
+      hint,
       containerClassName,
       placeholder,
       options,
@@ -159,7 +185,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const generatedId = useId();
     const selectId = id ?? name ?? generatedId;
     const messageId = error ? `${selectId}-error` : `${selectId}-hint`;
-    const describedBy = [ariaDescribedBy, error || helperText ? messageId : ""]
+    const describedBy = [
+      ariaDescribedBy,
+      error || helperText ? messageId : "",
+      hint ? `${selectId}-hint-popover` : "",
+    ]
       .filter(Boolean)
       .join(" ");
 
@@ -169,6 +199,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         label={label}
         error={error}
         helperText={helperText}
+        hint={hint}
         required={required}
         containerClassName={containerClassName}
       >
@@ -221,6 +252,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       label,
       error,
       helperText,
+      hint,
       containerClassName,
       className,
       id,
@@ -237,6 +269,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const describedBy = [
       ariaDescribedBy,
       error || helperText ? messageId : "",
+      hint ? `${textareaId}-hint-popover` : "",
     ]
       .filter(Boolean)
       .join(" ");
@@ -247,6 +280,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         label={label}
         error={error}
         helperText={helperText}
+        hint={hint}
         required={required}
         containerClassName={containerClassName}
       >

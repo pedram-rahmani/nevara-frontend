@@ -32,12 +32,23 @@ const passwordSchema = z
     "رمز عبور باید حداقل یک حرف بزرگ، یک حرف کوچک و یک عدد داشته باشد",
   );
 
-export const loginSchema = z.object({
+export const patientPhoneSchema = z.object({
+  phone: phoneSchema,
+});
+
+export const otpSchema = z.object({
+  otp: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "کد تایید باید دقیقاً ۶ رقم باشد"),
+});
+
+export const staffLoginSchema = z.object({
   phone: phoneSchema,
   password: z.string().min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد"),
 });
 
-export const registerSchema = z
+export const staffRegisterSchema = z
   .object({
     fullName: z
       .string()
@@ -61,5 +72,7 @@ export const registerSchema = z
     },
   );
 
-export type LoginValues = z.infer<typeof loginSchema>;
-export type RegisterValues = z.infer<typeof registerSchema>;
+export type PatientPhoneValues = z.infer<typeof patientPhoneSchema>;
+export type OtpValues = z.infer<typeof otpSchema>;
+export type StaffLoginValues = z.infer<typeof staffLoginSchema>;
+export type StaffRegisterValues = z.infer<typeof staffRegisterSchema>;
