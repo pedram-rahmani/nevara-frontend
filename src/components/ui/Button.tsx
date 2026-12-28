@@ -25,13 +25,13 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-on-primary hover:bg-primary-hover focus-visible:ring-primary",
   secondary:
-    "bg-surface-muted text-content hover:bg-border focus-visible:ring-primary",
+    "bg-surface-muted text-content hover:bg-surface-hover focus-visible:ring-primary",
   outline:
-    "border border-border bg-transparent text-content hover:bg-surface-muted focus-visible:ring-primary",
+    "border border-border bg-transparent text-content hover:bg-surface-hover focus-visible:ring-primary",
   ghost:
-    "bg-transparent text-content hover:bg-surface-muted focus-visible:ring-primary",
+    "bg-transparent text-content hover:bg-surface-hover focus-visible:ring-primary",
   inverse:
-    "bg-on-inverse text-inverse hover:bg-surface-muted focus-visible:ring-on-inverse",
+    "bg-on-inverse text-inverse hover:brightness-95 focus-visible:ring-on-inverse",
   danger:
     "bg-danger text-on-danger hover:brightness-90 focus-visible:ring-danger",
   success:

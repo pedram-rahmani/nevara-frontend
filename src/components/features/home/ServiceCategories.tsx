@@ -23,7 +23,7 @@ const categories = [
     title: "داروخانه",
     description: "دارو را جستجو کنید و تحویل یا ارسال را انتخاب کنید.",
     href: "/search?type=pharmacy",
-    icon: "M12 5v14M5 12h14",
+    icon: "M7 3h10v4H7V3Zm-2 4h14v14H5V7Zm4 7h6m-3-3v6",
   },
 ];
 
