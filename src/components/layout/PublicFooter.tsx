@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 
 const footerGroups = [
@@ -27,12 +28,7 @@ export function PublicFooter() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 border-b border-on-inverse/15 pb-10 md:grid-cols-2 lg:grid-cols-[1.35fr_.65fr_.65fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-base font-black text-on-primary">
-                N
-              </span>
-              <span className="text-xl font-black">NEVARA</span>
-            </div>
+            <BrandLogo inverse />
             <p className="mt-5 max-w-md text-sm leading-7 text-on-inverse/65">
               پلتفرم جامع خدمات سلامت برای پیدا کردن مراکز درمانی، رزرو نوبت و
               مدیریت خدمات سلامت.

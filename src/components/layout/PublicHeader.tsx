@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -19,16 +19,7 @@ export function PublicHeader() {
           size="sm"
           className="px-0 hover:bg-transparent"
         >
-          <span className="rounded-xl bg-white px-2 py-1">
-            <Image
-              src="/nevara-logo.png"
-              alt="NEVARA"
-              width={180}
-              height={47}
-              priority
-              className="h-9 w-auto object-contain"
-            />
-          </span>
+          <BrandLogo priority />
         </ButtonLink>
 
         <nav className="hidden items-center gap-1 md:flex">
