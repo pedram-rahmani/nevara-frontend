@@ -25,7 +25,7 @@ interface AuthCardProps {
   title: string;
   description: string;
   children: ReactNode;
-  footer: ReactNode;
+  footer?: ReactNode;
 }
 
 interface AuthFormProps {
@@ -47,22 +47,21 @@ function AuthCard({
   return (
     <main className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-4 sm:px-6">
       <section className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-border bg-surface shadow-2xl shadow-content/10 lg:grid-cols-[0.78fr_1.22fr]">
-        <aside className="hidden flex-col justify-between bg-inverse p-10 text-on-inverse lg:flex">
-          <BrandLogo inverse />
+        <aside className="hidden flex-col justify-between bg-primary-soft p-10 text-content dark:bg-inverse dark:text-on-inverse lg:flex">
+          <BrandLogo />
           <div>
-            <p className="text-sm font-semibold text-primary">
-              سلامت، نزدیک‌تر
-            </p>
+            <p className="text-sm font-semibold text-primary">همراه سلامتی شما</p>
             <h2 className="mt-4 text-3xl font-black leading-tight">
-              خدمات سلامت را
-              <span className="block text-primary">ساده‌تر پیدا کنید</span>
+              هر خدمتی که لازم داری،
+              <span className="block text-primary">یکجا کنار توست</span>
             </h2>
-            <p className="mt-5 text-sm leading-7 text-on-inverse/70">
-              رزرو نوبت، مشاوره، آزمایش و خدمات داروخانه در یک پلتفرم یکپارچه.
+            <p className="mt-5 text-sm leading-7 text-content-muted dark:text-on-inverse/70">
+              پزشک، آزمایشگاه یا داروخانه را پیدا کن؛ نوبتت را رزرو کن و
+              همه‌چیز را از یک جا پیگیری کن.
             </p>
           </div>
-          <p className="text-xs text-on-inverse/55">
-            امن، سریع و قابل‌اعتماد
+          <p className="text-xs text-content-muted dark:text-on-inverse/55">
+            اگر نیاز به کمک داشتی، کنار تو هستیم.
           </p>
         </aside>
 
@@ -79,9 +78,11 @@ function AuthCard({
 
           <div className="mt-5">{children}</div>
 
-          <div className="mt-5 border-t border-border pt-4 text-center text-sm text-content-muted">
-            {footer}
-          </div>
+          {footer && (
+            <div className="mt-5 border-t border-border pt-4 text-center text-sm text-content-muted">
+              {footer}
+            </div>
+          )}
         </div>
       </section>
     </main>
@@ -391,20 +392,18 @@ export function LoginForm({
 
   return (
     <AuthCard
-      eyebrow="دوباره خوش آمدید"
-      title="ورود به NEVARA"
-      description="نوع حساب خود را انتخاب کنید و وارد شوید."
+      eyebrow="ورود"
+      title="سلام! دوباره خوش آمدی"
+      description="حسابت را انتخاب کن و وارد شو."
       footer={
-        accountType === "patient" ? (
-          "ورود و ثبت‌نام مراجع فقط با شماره موبایل و کد تایید است."
-        ) : (
+        accountType === "careTeam" ? (
           <>
             حساب کادر درمان ندارید؟{" "}
             <Link href="/register" className="font-bold text-primary">
               ثبت‌نام کادر درمان
             </Link>
           </>
-        )
+        ) : undefined
       }
     >
       <div className="space-y-4">
@@ -427,9 +426,9 @@ export function RegisterForm({
 }: AuthFormProps) {
   return (
     <AuthCard
-      eyebrow="شروع استفاده"
-      title="ساخت حساب NEVARA"
-      description="اطلاعات حساب کادر درمان را تکمیل کنید."
+      eyebrow="ثبت‌نام کادر درمان"
+      title="بیایید حسابت را بسازیم"
+      description="اطلاعاتت را وارد کن؛ بعد از بررسی، حساب کاری فعال می‌شود."
       footer={
         <>
           قبلاً حساب دارید؟{" "}
