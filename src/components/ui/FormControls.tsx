@@ -3,7 +3,6 @@
 import {
   forwardRef,
   useId,
-  useState,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
@@ -13,8 +12,6 @@ interface FormFieldProps {
   id?: string;
   label?: string;
   error?: string;
-  helperText?: string;
-  hint?: string;
   required?: boolean;
   containerClassName?: string;
   children: ReactNode;
@@ -24,23 +21,17 @@ export function FormField({
   id,
   label,
   error,
-  helperText,
-  hint,
   required,
   containerClassName,
   children,
 }: FormFieldProps) {
   const generatedId = useId();
   const fieldId = id ?? generatedId;
-  const messageId = error ? `${fieldId}-error` : `${fieldId}-hint`;
-
-  const [hintOpen, setHintOpen] = useState(false);
+  const messageId = `${fieldId}-error`;
 
   return (
     <div
       className={cn("relative flex flex-col gap-2", containerClassName)}
-      onFocusCapture={() => hint && setHintOpen(true)}
-      onBlurCapture={() => hint && setHintOpen(false)}
     >
       {label && (
         <label
@@ -52,30 +43,19 @@ export function FormField({
         </label>
       )}
       {children}
-      {hint && (
-        <div
-          id={`${fieldId}-hint-popover`}
-          role="tooltip"
-          aria-hidden={!hintOpen}
-          className={cn(
-            "pointer-events-none absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-border bg-inverse px-3 py-2 text-xs leading-6 text-on-inverse shadow-xl transition-all duration-200",
-            hintOpen
-              ? "translate-y-0 opacity-100"
-              : "invisible -translate-y-1 opacity-0",
-          )}
-        >
-          {hint}
-        </div>
-      )}
-      {error ? (
-        <p id={messageId} className="text-xs text-danger">
-          {error}
-        </p>
-      ) : helperText ? (
-        <p id={messageId} className="text-xs text-content-muted">
-          {helperText}
-        </p>
-      ) : null}
+      <div
+        id={messageId}
+        role="alert"
+        aria-hidden={!error}
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-danger/30 bg-inverse px-3 py-2 text-xs leading-6 text-danger shadow-xl transition-all duration-200",
+          error
+            ? "visible translate-y-0 opacity-100"
+            : "invisible -translate-y-1 opacity-0",
+        )}
+      >
+        {error}
+      </div>
     </div>
   );
 }
@@ -83,8 +63,6 @@ export function FormField({
 interface SharedFieldProps {
   label?: string;
   error?: string;
-  helperText?: string;
-  hint?: string;
   containerClassName?: string;
 }
 
@@ -100,8 +78,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     {
       label,
       error,
-      helperText,
-      hint,
       containerClassName,
       className,
       id,
@@ -114,12 +90,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
   ) => {
     const generatedId = useId();
     const inputId = id ?? name ?? generatedId;
-    const messageId = error ? `${inputId}-error` : `${inputId}-hint`;
-    const describedBy = [
-      ariaDescribedBy,
-      error || helperText ? messageId : "",
-      hint ? `${inputId}-hint-popover` : "",
-    ]
+    const messageId = `${inputId}-error`;
+    const describedBy = [ariaDescribedBy, error ? messageId : ""]
       .filter(Boolean)
       .join(" ");
 
@@ -128,8 +100,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         id={inputId}
         label={label}
         error={error}
-        helperText={helperText}
-        hint={hint}
         required={required}
         containerClassName={containerClassName}
       >
@@ -173,8 +143,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     {
       label,
       error,
-      helperText,
-      hint,
       containerClassName,
       placeholder,
       options,
@@ -190,12 +158,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ) => {
     const generatedId = useId();
     const selectId = id ?? name ?? generatedId;
-    const messageId = error ? `${selectId}-error` : `${selectId}-hint`;
-    const describedBy = [
-      ariaDescribedBy,
-      error || helperText ? messageId : "",
-      hint ? `${selectId}-hint-popover` : "",
-    ]
+    const messageId = `${selectId}-error`;
+    const describedBy = [ariaDescribedBy, error ? messageId : ""]
       .filter(Boolean)
       .join(" ");
 
@@ -204,8 +168,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         id={selectId}
         label={label}
         error={error}
-        helperText={helperText}
-        hint={hint}
         required={required}
         containerClassName={containerClassName}
       >
@@ -257,8 +219,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     {
       label,
       error,
-      helperText,
-      hint,
       containerClassName,
       className,
       id,
@@ -271,12 +231,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ) => {
     const generatedId = useId();
     const textareaId = id ?? name ?? generatedId;
-    const messageId = error ? `${textareaId}-error` : `${textareaId}-hint`;
-    const describedBy = [
-      ariaDescribedBy,
-      error || helperText ? messageId : "",
-      hint ? `${textareaId}-hint-popover` : "",
-    ]
+    const messageId = `${textareaId}-error`;
+    const describedBy = [ariaDescribedBy, error ? messageId : ""]
       .filter(Boolean)
       .join(" ");
 
@@ -285,8 +241,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         id={textareaId}
         label={label}
         error={error}
-        helperText={helperText}
-        hint={hint}
         required={required}
         containerClassName={containerClassName}
       >

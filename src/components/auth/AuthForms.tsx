@@ -158,7 +158,6 @@ function OtpStep({
         autoComplete="one-time-code"
         maxLength={6}
         required
-        hint="کد ۶ رقمی پیامک شده را وارد کنید."
         error={errors.otp?.message}
         {...register("otp")}
       />
@@ -220,7 +219,6 @@ function PatientPhoneForm({
         inputMode="tel"
         autoComplete="tel"
         required
-        hint="شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود."
         error={errors.phone?.message}
         {...register("phone")}
       />
@@ -260,14 +258,12 @@ function StaffLoginForm({
       noValidate
     >
       <Input
-        label="شماره موبایل"
-        placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-        inputMode="tel"
-        autoComplete="tel"
+        label="نام کاربری"
+        placeholder="مثلاً pedram1370"
+        autoComplete="username"
         required
-        hint="شماره موبایل حساب کاری شما."
-        error={errors.phone?.message}
-        {...register("phone")}
+        error={errors.username?.message}
+        {...register("username")}
       />
 
       <Input
@@ -276,7 +272,6 @@ function StaffLoginForm({
         placeholder="حداقل ۸ کاراکتر"
         autoComplete="current-password"
         required
-        hint="رمز عبور حساب کاری شما."
         error={errors.password?.message}
         {...register("password")}
       />
@@ -321,7 +316,6 @@ function StaffRegisterForm({
           placeholder="نام کامل"
           autoComplete="name"
           required
-          hint="نام کامل شما برای نمایش در پنل استفاده می‌شود."
           error={errors.fullName?.message}
           {...register("fullName")}
         />
@@ -332,9 +326,17 @@ function StaffRegisterForm({
           inputMode="tel"
           autoComplete="tel"
           required
-          hint="شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود."
           error={errors.phone?.message}
           {...register("phone")}
+        />
+
+        <Input
+          label="نام کاربری"
+          placeholder="مثلاً pedram1370"
+          autoComplete="username"
+          required
+          error={errors.username?.message}
+          {...register("username")}
         />
 
         <Input
@@ -343,7 +345,6 @@ function StaffRegisterForm({
           inputMode="numeric"
           autoComplete="off"
           required
-          hint="کد نظام پزشکی خود را وارد کنید."
           error={errors.medicalCouncilCode?.message}
           {...register("medicalCouncilCode")}
         />
@@ -354,7 +355,6 @@ function StaffRegisterForm({
           placeholder="حداقل ۸ کاراکتر"
           autoComplete="new-password"
           required
-          hint="حرف بزرگ، حرف کوچک و عدد داشته باشد."
           error={errors.password?.message}
           {...register("password")}
         />
@@ -365,7 +365,6 @@ function StaffRegisterForm({
           placeholder="رمز عبور را دوباره وارد کنید"
           autoComplete="new-password"
           required
-          hint="باید دقیقاً با رمز عبور یکسان باشد."
           error={errors.passwordConfirmation?.message}
           {...register("passwordConfirmation")}
         />
@@ -396,12 +395,16 @@ export function LoginForm({
       title="ورود به NEVARA"
       description="نوع حساب خود را انتخاب کنید و وارد شوید."
       footer={
-        <>
-          حساب کاربری ندارید؟{" "}
-          <Link href="/register" className="font-bold text-primary">
-            ثبت‌نام کنید
-          </Link>
-        </>
+        accountType === "patient" ? (
+          "ورود و ثبت‌نام مراجع فقط با شماره موبایل و کد تایید است."
+        ) : (
+          <>
+            حساب کادر درمان ندارید؟{" "}
+            <Link href="/register" className="font-bold text-primary">
+              ثبت‌نام کادر درمان
+            </Link>
+          </>
+        )
       }
     >
       <div className="space-y-4">
@@ -420,17 +423,13 @@ export function LoginForm({
 }
 
 export function RegisterForm({
-  onPatientSubmit,
   onStaffRegisterSubmit,
-  onVerifyOtp,
 }: AuthFormProps) {
-  const [accountType, setAccountType] = useState<AccountType>("patient");
-
   return (
     <AuthCard
       eyebrow="شروع استفاده"
       title="ساخت حساب NEVARA"
-      description="نوع حساب خود را انتخاب کنید و اطلاعات لازم را تکمیل کنید."
+      description="اطلاعات حساب کادر درمان را تکمیل کنید."
       footer={
         <>
           قبلاً حساب دارید؟{" "}
@@ -440,17 +439,7 @@ export function RegisterForm({
         </>
       }
     >
-      <div className="space-y-4">
-        <AuthTabs value={accountType} onChange={setAccountType} />
-        {accountType === "patient" ? (
-          <PatientPhoneForm
-            onSubmit={onPatientSubmit}
-            onVerifyOtp={onVerifyOtp}
-          />
-        ) : (
-          <StaffRegisterForm onSubmit={onStaffRegisterSubmit} />
-        )}
-      </div>
+      <StaffRegisterForm onSubmit={onStaffRegisterSubmit} />
     </AuthCard>
   );
 }

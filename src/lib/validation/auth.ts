@@ -5,6 +5,7 @@ export const AUTH_PATTERNS = {
   password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
   fullName: /^[\p{L}\p{M}\s\u200c]+$/u,
   medicalCouncilCode: /^\d{5,8}$/,
+  username: /^[A-Za-z][A-Za-z0-9_.]{2,29}$/,
 } as const;
 
 const normalizeDigits = (value: string) =>
@@ -50,7 +51,13 @@ export const otpSchema = z.object({
 });
 
 export const staffLoginSchema = z.object({
-  phone: phoneSchema,
+  username: z
+    .string()
+    .trim()
+    .regex(
+      AUTH_PATTERNS.username,
+      "نام کاربری باید با حرف شروع شود و ۳ تا ۳۰ کاراکتر باشد",
+    ),
   password: z.string().min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد"),
 });
 
@@ -66,6 +73,13 @@ export const staffRegisterSchema = z
         "نام و نام خانوادگی فقط می‌تواند حروف و فاصله داشته باشد",
       ),
     phone: phoneSchema,
+    username: z
+      .string()
+      .trim()
+      .regex(
+        AUTH_PATTERNS.username,
+        "نام کاربری باید با حرف شروع شود و ۳ تا ۳۰ کاراکتر باشد",
+      ),
     medicalCouncilCode: z
       .string()
       .trim()
